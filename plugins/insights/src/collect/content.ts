@@ -1,8 +1,7 @@
 import type { Warehouse } from "../database.js";
 import { type Graph, GraphError, graphTime } from "../graph.js";
-import { Attempt, commit, load, message } from "./state.js";
+import { Attempt, commit, cycleLower, load, message } from "./state.js";
 
-const OVERLAP_MS = 5 * 60 * 1000;
 const FIELDS =
   "id,message,created_time,permalink_url,is_published,reactions.summary(true).limit(0),comments.summary(true).limit(0),shares";
 const METRICS =
@@ -57,11 +56,7 @@ export async function collectContent(
         phase: "listing",
         watermark,
         cycleStarted: now,
-        lower: input.sinceDays
-          ? now - input.sinceDays * 86400000
-          : watermark
-            ? watermark - OVERLAP_MS
-            : null,
+        lower: cycleLower(now, watermark, input.sinceDays),
         after: null,
         insights: true,
       };

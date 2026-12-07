@@ -1,9 +1,6 @@
 import type { Warehouse } from "../database.js";
 import { type Graph, graphTime } from "../graph.js";
-import { Attempt, commit, load, message } from "./state.js";
-
-/** Conversations updated this long before the last watermark are read again. */
-const OVERLAP_MS = 5 * 60 * 1000;
+import { Attempt, commit, cycleLower, load, message } from "./state.js";
 
 interface State {
   phase: "idle" | "listing" | "messages";
@@ -66,11 +63,7 @@ export async function collectInbox(
         phase: "listing",
         watermark,
         cycleStarted: now,
-        lower: input.sinceDays
-          ? now - input.sinceDays * 86400000
-          : watermark
-            ? watermark - OVERLAP_MS
-            : null,
+        lower: cycleLower(now, watermark, input.sinceDays),
         after: null,
         queue: [],
       };

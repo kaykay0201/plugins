@@ -64,6 +64,25 @@ export function commit<T>(
   });
 }
 
+/** Activity this long before the last watermark is read again. */
+const OVERLAP_MS = 5 * 60 * 1000;
+
+/**
+ * How far back a new inbox or content cycle reads: to the last watermark, or further when
+ * sinceDays asks for it. Never less, because a finished cycle marks everything before its
+ * start as read. Null reads all history.
+ */
+export function cycleLower(
+  now: number,
+  watermark: number | null,
+  sinceDays?: number,
+): number | null {
+  const bounds: number[] = [];
+  if (watermark !== null) bounds.push(watermark - OVERLAP_MS);
+  if (sinceDays) bounds.push(now - sinceDays * 86400000);
+  return bounds.length ? Math.min(...bounds) : null;
+}
+
 /** One sync call: recorded as running before any Graph request, then its outcome. */
 export class Attempt {
   private readonly id = randomUUID();
