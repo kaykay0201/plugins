@@ -194,8 +194,10 @@ export function readThread(
     selection,
     messages,
   });
+  // An upsert, because replacing the row would delete the judgements that refer to it.
   store.run(
-    "INSERT OR REPLACE INTO review_contexts VALUES(?,?,?,?,?,?,?)",
+    `INSERT INTO review_contexts VALUES(?,?,?,?,?,?,?) ON CONFLICT(hash) DO UPDATE SET
+      partial=excluded.partial,created_at=excluded.created_at`,
     hash,
     input.pageId,
     input.conversationId,
