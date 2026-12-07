@@ -1,5 +1,26 @@
 [
-  { "id": "salbot-meta-plugin", "title": "Meta" },
-  { "id": "salbot-kiotviet-plugin", "title": "KiotViet" },
-  { "id": "salbot-insights-plugin", "title": "SalBot Insights" }
+  {
+    "id": "salbot-meta-plugin",
+    "title": "Meta",
+    "description": "Quản lý trang Facebook, tin nhắn Messenger và quảng cáo Meta.",
+    "version": "0.0.5",
+    "url": "https://github.com/SalBot-Labs/plugins/releases/download/salbot-meta-plugin%400.0.5/salbot-meta-plugin-0.0.5.zip",
+    "sha256": "fd25523483fbcf94fe0340cbccf1848c664ea9b630d6c72981a7f8bc21567293"
+  },
+  {
+    "id": "salbot-kiotviet-plugin",
+    "title": "KiotViet",
+    "description": "Quản lý bán hàng, tồn kho, đơn hàng và khách hàng cho cửa hàng, nhà hàng và quán ăn.",
+    "version": "0.0.2",
+    "url": "https://github.com/SalBot-Labs/plugins/releases/download/salbot-kiotviet-plugin%400.0.2/salbot-kiotviet-plugin-0.0.2.zip",
+    "sha256": "590871b9a1137d97ff61da489ab45df3084a1710affeaaed21fe8733218c218a"
+  },
+  {
+    "id": "salbot-insights-plugin",
+    "title": "SalBot Insights",
+    "description": "Tổng hợp dữ liệu tin nhắn, bài viết và quảng cáo Facebook để báo cáo, đánh giá hội thoại và bảo vệ ngân sách.",
+    "version": "0.0.6",
+    "url": "https://github.com/SalBot-Labs/plugins/releases/download/salbot-insights-plugin%400.0.6/salbot-insights-plugin-0.0.6.zip",
+    "sha256": "98e02f552fe560f445ed4bfa8897584584440b5c1c6e9b4156371fa111e41195"
+  }
 ]
