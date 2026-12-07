@@ -442,8 +442,10 @@ export async function adsAct(
     let status: "done" | "failed" | "ambiguous";
     let error: string | null = null;
     let changedAt: number | null = null;
+    let accepted = false;
     try {
       await graph.post(`/${action.adsetId}`, token, { status: target });
+      accepted = true;
       const after = await graph.get(`/${action.adsetId}`, token, {
         fields: "status,effective_status,updated_time",
       });
@@ -459,8 +461,10 @@ export async function adsAct(
           action.adsetId,
         );
     } catch (cause) {
-      status =
-        cause instanceof GraphError && cause.network ? "ambiguous" : "failed";
+      // Only Meta's refusal of the change itself means the ad set stayed as it was.
+      const refused =
+        !accepted && cause instanceof GraphError && !cause.network;
+      status = refused ? "failed" : "ambiguous";
       error = cause instanceof Error ? cause.message : String(cause);
     }
     store.run(
