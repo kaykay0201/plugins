@@ -88,6 +88,13 @@ export function inboxReport(
     p.from,
     p.to,
   );
+  const unjudged = store.get(
+    `SELECT count(DISTINCT conversation_id) AS conversations FROM messages m WHERE ${inPeriod}
+      AND NOT EXISTS(SELECT 1 FROM judgements j WHERE j.page_id=m.page_id AND j.conversation_id=m.conversation_id)`,
+    page,
+    p.from,
+    p.to,
+  );
   const link = <T extends Record<string, unknown>>(row: T) => ({
     ...row,
     url: inboxUrl(page, String(row.conversation_id)),
@@ -114,7 +121,7 @@ export function inboxReport(
       ...link(row),
       evidence: JSON.parse(String(row.evidence)),
     })),
-    unjudged: Number(summary?.conversations ?? 0) - judged.length,
+    unjudged: Number(unjudged?.conversations ?? 0),
   };
 }
 
