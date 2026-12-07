@@ -6,6 +6,8 @@ export class GraphError extends Error {
     readonly code?: number,
     /** No usable answer from Meta; after a write the outcome is unknown. */
     readonly network = false,
+    /** Too many calls: any other request now would be refused as well. */
+    readonly rateLimited = false,
   ) {
     super(message);
     this.name = "GraphError";
@@ -16,6 +18,14 @@ const RETRIES = 3;
 
 /** Meta's error codes for "try again later": rate limits and temporary failures. */
 const TRANSIENT = new Set([1, 2, 4, 17, 32, 341, 613]);
+
+/** Meta's error codes for too many calls by an app, user, Page or ad account. */
+function isRateLimit(code: number | undefined) {
+  return (
+    code !== undefined &&
+    ([4, 17, 32, 341, 613].includes(code) || (code >= 80000 && code <= 80014))
+  );
+}
 
 function explain(code: number | undefined, message: string) {
   if (code === 190)
@@ -150,6 +160,8 @@ export class Graph {
       throw new GraphError(
         explain(failure?.code, failure?.message ?? `HTTP ${response.status}`),
         code,
+        false,
+        isRateLimit(failure?.code),
       );
     }
     return value;

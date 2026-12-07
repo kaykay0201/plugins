@@ -75,7 +75,12 @@ export async function collectContent(
       try {
         response = await read(next.insights);
       } catch (error) {
-        if (!next.insights || !(error instanceof GraphError) || error.network)
+        if (
+          !next.insights ||
+          !(error instanceof GraphError) ||
+          error.network ||
+          error.rateLimited
+        )
           throw error;
         next.insights = false;
         notice = `Không đọc được người xem/lượt xem: ${error.message}`;
