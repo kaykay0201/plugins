@@ -102,10 +102,14 @@ export class MetaApiClient {
       }
     }
     if (URL.canParse(text)) {
+      // Ordinary text such as "Ship: Hà Nội" parses as a URL too, and writing a URL back
+      // re-encodes it, so only a URL that carries a credential is rewritten.
       const url = new URL(text);
-      for (const key of [...url.searchParams.keys()])
-        if (secretFields.has(key.toLowerCase())) url.searchParams.delete(key);
-      text = url.toString();
+      const secretKeys = [...url.searchParams.keys()].filter((key) =>
+        secretFields.has(key.toLowerCase()),
+      );
+      for (const key of secretKeys) url.searchParams.delete(key);
+      if (secretKeys.length) text = url.toString();
     }
     for (const secret of [...this.secrets].sort(
       (a, b) => b.length - a.length,

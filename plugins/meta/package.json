@@ -30,7 +30,8 @@
     "typecheck": "tsc --noEmit",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "check": "pnpm typecheck && pnpm format:check",
+    "test": "pnpm build && node --test \"test/*.test.js\"",
+    "check": "pnpm typecheck && pnpm format:check && pnpm test",
     "prepack": "pnpm build"
   },
   "dependencies": {
