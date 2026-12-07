@@ -5,7 +5,7 @@
       "type": "stdio",
       "command": "node",
       "args": ["${PLUGIN_ROOT}/dist/cli.js"],
-      "env": { "INSIGHTS_DATA_DIR": "${PLUGIN_STORAGE}" }
+      "env": { "INSIGHTS_DATA_DIR": "${PLUGIN_DATA}" }
     }
   }
 }

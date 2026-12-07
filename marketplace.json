@@ -1,0 +1,5 @@
+[
+  { "id": "salbot-meta-plugin", "title": "Meta" },
+  { "id": "salbot-kiotviet-plugin", "title": "KiotViet" },
+  { "id": "salbot-insights-plugin", "title": "SalBot Insights" }
+]

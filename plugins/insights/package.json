@@ -1,6 +1,6 @@
 {
   "name": "@salbot/insights-plugin",
-  "version": "0.0.5",
+  "version": "0.0.6",
   "description": "Tổng hợp dữ liệu tin nhắn, bài viết và quảng cáo Facebook để báo cáo, đánh giá hội thoại và bảo vệ ngân sách.",
   "type": "module",
   "license": "MIT",
